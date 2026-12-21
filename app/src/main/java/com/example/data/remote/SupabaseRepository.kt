@@ -4,6 +4,8 @@ import android.util.Log
 import com.example.BuildConfig
 import com.example.data.local.SensorDao
 import com.example.data.local.SensorReadingEntity
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -26,12 +28,16 @@ class SupabaseRepository(private val sensorDao: SensorDao) {
             .readTimeout(15, TimeUnit.SECONDS)
             .build()
 
+        val moshi = Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
+            .build()
+
         val baseUrl = if (supabaseUrl.endsWith("/")) supabaseUrl else "$supabaseUrl/"
 
         Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(client)
-            .addConverterFactory(MoshiConverterFactory.create())
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
             .create(SupabaseApiService::class.java)
     }
@@ -55,11 +61,16 @@ class SupabaseRepository(private val sensorDao: SensorDao) {
                 Log.d("SupabaseRepo", "Successfully synced ${ids.size} readings")
                 true
             } else {
-                Log.e("SupabaseRepo", "Sync failed: ${response.errorBody()?.string()}")
+                val errorBody = response.errorBody()?.string() ?: "Unknown error"
+                if (errorBody.contains("PGRST205") || errorBody.contains("sensor_readings")) {
+                    Log.w("SupabaseRepo", "Supabase table 'sensor_readings' not found. Please run Supabase_Schema.sql in your Supabase SQL Editor. Operating in local offline Room mode.")
+                } else {
+                    Log.e("SupabaseRepo", "Sync failed: $errorBody")
+                }
                 false
             }
         } catch (e: Exception) {
-            Log.e("SupabaseRepo", "Sync exception", e)
+            Log.w("SupabaseRepo", "Sync offline / network notice: ${e.localizedMessage}")
             false
         }
     }
