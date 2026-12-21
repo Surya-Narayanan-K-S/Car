@@ -1,0 +1,23 @@
+name: Publish EtaDrive 8.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/etadrive-810.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish both APKs
+        working-directory: EtaDrive-8.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create v8.1.0 APKs/EtaDrive_S3.apk APKs/EtaDrive_ESP32.apk --target "$GITHUB_SHA" --title "EtaDrive V2V 8.1" --notes "Private prototype. Use EtaDrive_S3 for ESP32-S3 or EtaDrive_ESP32 for ESP32-WROOM. See EtaDrive-8.1/START_HERE.md and GOOGLE_SETUP.md. Physical operation and Google sign-in remain unverified."

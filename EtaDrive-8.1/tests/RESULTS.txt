@@ -1,0 +1,48 @@
+PASS: Android handshake, hold, priority stop, stale feedback, latch, timeout
+PASS: phone cancels held commands on guard faults, keeps last sample and requires a fresh press
+PASS: hub and rim, dead zone, neutral, no flip, wrap, exits and cancel
+PASS: one-way steering, stop handshake, missing, live and lost returns, recovery into obstacle lock
+PASS: conflict, caution, clear, expiry, local stop precedence
+PASS: 38 sample fields match SQL, known speed, missing and noisy sensors, blocked, missing echo, clear and stale distance
+PASS: 60 RPM, 0.735 km/h, quiet input, 7998 RPM noise rejected, IMU unplug
+PASS: Guard stops on 25 cm, 8 cm, HIGH and no echo. Holding through recovery cannot restart.
+PASS: UART, 4 directions, hold, PWM 250, range lock, release
+PASS: both inside wheel pairs PWM 0 on turns, stale or damaged feedback discarded
+PASS: button, reset, BLE timeout, UART timeout, malformed frame and disconnect
+PASS: 100 valid stops in 10 seconds with no phone or working ultrasonic sensor.
+PASS: main loop stall, silent A1, damaged data and Stop-first recovery.
+PASS: independent UNO stop in all four directions, two clear readings, new press and stale-range lock.
+PASS: detected ESP32-S3 firmware from BLE data
+PASS: BLE decoder, signed IMU axes, die temperature, wheel quality, echo, stale pages
+PASS: Android decoded telemetry from the selected ESP32 sketch
+PASS: Android handshake, hold, priority stop, stale feedback, latch, timeout
+PASS: phone cancels held commands on guard faults, keeps last sample and requires a fresh press
+PASS: hub and rim, dead zone, neutral, no flip, wrap, exits and cancel
+PASS: one-way steering, stop handshake, missing, live and lost returns, recovery into obstacle lock
+PASS: conflict, caution, clear, expiry, local stop precedence
+PASS: 38 sample fields match SQL, known speed, missing and noisy sensors, blocked, missing echo, clear and stale distance
+PASS: 60 RPM, 0.735 km/h, quiet input, 7998 RPM noise rejected, IMU unplug
+PASS: Guard stops on 25 cm, 8 cm, HIGH and no echo. Holding through recovery cannot restart.
+PASS: UART, 4 directions, hold, PWM 250, range lock, release
+PASS: both inside wheel pairs PWM 0 on turns, stale or damaged feedback discarded
+PASS: button, reset, BLE timeout, UART timeout, malformed frame and disconnect
+PASS: 100 valid stops in 10 seconds with no phone or working ultrasonic sensor.
+PASS: main loop stall, silent A1, damaged data and Stop-first recovery.
+PASS: independent UNO stop in all four directions, two clear readings, new press and stale-range lock.
+PASS: detected classic ESP32 firmware from BLE data
+PASS: BLE decoder, signed IMU axes, die temperature, wheel quality, echo, stale pages
+PASS: Android decoded telemetry from the selected ESP32 sketch
+PASS: historical values, missing sensors and stable cloud page ordering
+PASS: ESP32-S3 profile, simulated board reports, opposite board rejected, Supabase session namespace, trend gaps, return loss stops motion
+PASS: historical values, missing sensors and stable cloud page ordering
+PASS: ESP32-WROOM profile, simulated board reports, opposite board rejected, Supabase session namespace, trend gaps, return loss stops motion
+PASS: real SQLite queue SQL, reopen, retry identical IDs, batch acknowledgement, in-flight inserts and account isolation
+PASS: pending samples use latest/older/newer cursors scoped to the current binding
+PASS: EtaDrive_S3 package ID, expected BLE IDs, recorded and live data classes, file integrity
+PASS: EtaDrive_ESP32 package ID, expected BLE IDs, recorded and live data classes, file integrity
+Sketch uses 1663215 bytes (52%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 63008 bytes (19%) of dynamic memory, leaving 264672 bytes for local variables. Maximum is 327680 bytes.
+Sketch uses 1157545 bytes (36%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 48644 bytes (14%) of dynamic memory, leaving 279036 bytes for local variables. Maximum is 327680 bytes.
+Sketch uses 10522 bytes (32%) of program storage space. Maximum is 32256 bytes.
+Global variables use 454 bytes (22%) of dynamic memory, leaving 1594 bytes for local variables. Maximum is 2048 bytes.
