@@ -1,0 +1,6 @@
+{
+  "name": "EtaDrive",
+  "description": "Intelligent Vehicle Monitoring Android App developed by Eta Helix for the TECHGIUM V2V prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
