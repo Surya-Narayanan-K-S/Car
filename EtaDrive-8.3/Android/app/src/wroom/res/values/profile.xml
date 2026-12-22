@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">EtaDrive ESP32 8.3</string>
+    <color name="night">#121212</color>
+    <color name="accent">#ffbf55</color>
+</resources>

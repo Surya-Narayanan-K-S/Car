@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">EtaDrive S3 8.3</string>
+    <color name="night">#081321</color>
+    <color name="accent">#4fe3ed</color>
+</resources>

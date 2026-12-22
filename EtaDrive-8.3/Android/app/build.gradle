@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'in.techgium.drive'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'in.techgium.drive'
+        minSdk 31
+        targetSdk 36
+        versionCode 14
+        versionName '8.3'
+    }
+    flavorDimensions 'board'
+    productFlavors {
+        s3 { dimension 'board'; applicationIdSuffix '.s3.guard' }
+        wroom { dimension 'board'; applicationIdSuffix '.wroom.guard' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

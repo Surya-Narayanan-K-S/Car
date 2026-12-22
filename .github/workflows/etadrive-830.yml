@@ -1,0 +1,32 @@
+name: Publish EtaDrive Offline 8.3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/etadrive-830.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify, publish and check downloads
+        working-directory: EtaDrive-8.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          zip -qr EtaDrive_8.3.zip APKs Android EtaDrive_*/*ino README.md START_HERE.md tests SHA256SUMS.txt EtaDrive_Supabase.sql
+          unzip -tq EtaDrive_8.3.zip
+          mkdir assets
+          cp APKs/*.apk EtaDrive_*/*.ino EtaDrive_8.3.zip assets/
+          cd assets
+          sha256sum *.apk *.ino *.zip > SHA256SUMS.txt
+          gh release create v8.3.0 * --target "$GITHUB_SHA" --title "EtaDrive 8.3 | Offline controllers and UNO A0" --notes "Android 12+ offline apps. Close older controllers. UNO RX A0, TRIG A2, ECHO A3. A1 unused. With D1 disconnected, local obstacle checks remain active but the phone cannot show UNO range or calibrated TTC. Two readings at or above 30 cm clear the range lock. See START_HERE.md. Physical testing pending."
+          gh release download v8.3.0 -p '*' -D ../verify
+          cd ../verify
+          sha256sum -c ../assets/SHA256SUMS.txt
+          cmp SHA256SUMS.txt ../assets/SHA256SUMS.txt
