@@ -1,6 +1,6 @@
 # EtaDrive 8.2 Offline  |  Two Android controllers
 
-**[Download the single ESP sketch](EtaDrive_Universal/EtaDrive_Universal.ino)** for both vehicles. Save it in its own EtaDrive_Universal folder. ESP-NOW is included, so no separate PairLink.h is needed. Select the board below before each upload. The older board-specific folders remain for compatibility. The UNO still uses EtaDrive_UNO_A1.
+**[Download the single ESP sketch](EtaDrive_Universal/EtaDrive_Universal.ino)** for both vehicles. Save it in its own EtaDrive_Universal folder. ESP-NOW is included, so no separate PairLink.h is needed. Select the board below before each upload. Alternatively, use just the [S3 sketch](EtaDrive_S3_Link/EtaDrive_S3_Link.ino) or [classic ESP32 sketch](EtaDrive_ESP32_WROOM/EtaDrive_ESP32_WROOM.ino). Each is self-contained. Keep each sketch in its own folder. The UNO still uses EtaDrive_UNO_A1.
 
 Install the matching Offline APK on each Android 12+ phone. Close any other controller before connecting. No login, internet permission or cloud uploads.
 
