@@ -1,0 +1,40 @@
+name: EtaDrive 8.2.1 offline kit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/etadrive-821.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package, publish and verify
+        working-directory: EtaDrive-8.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > expected.txt <<'HASH'
+          de7bba7a1d01dc97a974c595e24eb7a19e47da7b2c41db470f768e468d131728  APKs/EtaDrive_ESP32_Offline.apk
+          a7afc5d59b361a8048bda814e11c601324ed4814a8b3244ce0ddab2ee5033cfa  APKs/EtaDrive_S3_Offline.apk
+          983f1aad457bf4ced80349a1a1e88df3e4ff00463451622430debfed27ec6309  EtaDrive_ESP32_WROOM/EtaDrive_ESP32_WROOM.ino
+          9d08e509440c6741ec4e715256738687828d58077197bac1de00e1ca6a85f695  EtaDrive_S3_Link/EtaDrive_S3_Link.ino
+          b27cd36d02e3e5e92ae8156504b5e03b1cf2c59751ab63cf7498698f01cb4e4b  EtaDrive_UNO_A1/EtaDrive_UNO_A1.ino
+          5f92cb61234d35deafab0e24f00151e6613c15966b8374e770df3b878ee67181  EtaDrive_Universal/EtaDrive_Universal.ino
+          HASH
+          sha256sum -c expected.txt
+          zip -q -r EtaDrive_8.2.1.zip APKs Android EtaDrive_ESP32_WROOM EtaDrive_S3_Link EtaDrive_UNO_A1 EtaDrive_Universal START_HERE.md README.md tests expected.txt
+          unzip -tq EtaDrive_8.2.1.zip
+          mkdir assets
+          cp APKs/*.apk EtaDrive_*/*.ino EtaDrive_8.2.1.zip assets/
+          cd assets
+          sha256sum *.apk *.ino *.zip > SHA256SUMS.txt
+          gh release create v8.2.1 * --target "$GITHUB_SHA" --title "EtaDrive 8.2.1 | Offline APKs and standalone Arduino sketches" --notes "Packaging update with unchanged 8.2 offline APKs. Install S3 for ESP32-S3 or ESP32 for classic WROOM. Use the universal sketch OR the corresponding board sketch. Select Huge APP (3 MB No OTA) on supported boards with at least 4 MB flash, Espressif core 3.3.7. Upload EtaDrive_UNO_A1 to both UNO R3s. Check START_HERE.md for wiring and calibration. Prototype only, physical testing pending."
+          gh release download v8.2.1 -p '*' -D ../verify
+          cd ../verify
+          sha256sum -c ../assets/SHA256SUMS.txt
+          cmp SHA256SUMS.txt ../assets/SHA256SUMS.txt
