@@ -1,11 +1,13 @@
 # EtaDrive 8.2 Offline  |  Two Android controllers
 
+**[Download the single ESP sketch](EtaDrive_Universal/EtaDrive_Universal.ino)** for both vehicles. Save it in its own EtaDrive_Universal folder. ESP-NOW is included, so no separate PairLink.h is needed. Select the board below before each upload. The older board-specific folders remain for compatibility. The UNO still uses EtaDrive_UNO_A1.
+
 Install the matching Offline APK on each Android 12+ phone. Close any other controller before connecting. No login, internet permission or cloud uploads.
 
 | Board on the car | App | ESP sketch folder | Arduino IDE board |
 | --- | --- | --- | --- |
-| ESP32-S3 | EtaDrive S3, cyan S3 icon | EtaDrive_S3_Link | ESP32S3 Dev Module |
-| Classic ESP32-WROOM-32 | EtaDrive ESP32, amber 32 icon | EtaDrive_ESP32_WROOM | ESP32 Dev Module, PSRAM off |
+| ESP32-S3 | EtaDrive S3, cyan S3 icon | EtaDrive_Universal | ESP32S3 Dev Module |
+| Classic ESP32-WROOM-32 | EtaDrive ESP32, amber 32 icon | EtaDrive_Universal | ESP32 Dev Module, PSRAM off |
 
 Use one ESP board and one UNO per car. Use the WROOM mapping only on classic boards with GPIO16 and GPIO17 available. Boards with wired PSRAM, including WROVER, or S2 and C3 boards require different firmware.
 
@@ -23,7 +25,7 @@ Use the existing 8.1 V2V firmware or the included sketches. The remote row shows
 ## Set up the supplied firmware
 
 1. Disconnect the motor battery and unplug the signal wires between the boards. Use USB to upload **EtaDrive_UNO_A1** to the classic Arduino UNO R3 (ATmega328P). The bundled SoftwareSerial library is for the UNO only. Use an L293D V1 shield with a 74HC595, M1 and M2 on the left and M3 and M4 on the right.
-2. Upload only the matching ESP sketch with the Espressif Arduino core 3.3.7. Use Huge APP (3 MB, no OTA) on boards with at least 4 MB flash. Open Serial Monitor at 115200 baud. Turn off power before making the following connections.
+2. Upload EtaDrive_Universal.ino separately to each ESP with the Espressif Arduino core 3.3.7. Use Huge APP (3 MB, no OTA) on boards with at least 4 MB flash. Open Serial Monitor at 115200 baud. Turn off power before making the following connections.
 3. Connect the signals in this table. Keep HC-SR04 ECHO on the 5 V UNO. ESP inputs require 3.3 V logic.
 
 | Signal | ESP32-S3 | Regular ESP32-WROOM |
