@@ -5,7 +5,7 @@
 // All directions require a valid front reading. Blind spots remain, especially behind.
 // EtaDrive • Arduino UNO R3 (5 V, ATmega328P) • compile this sketch on the UNO.
 // Classic L293D V1 motor shield with a 74HC595. Do not use with a V2 I2C shield.
-// HC-SR04 VCC = UNO 5V, GND = UNO GND, TRIG = A2, ECHO = A3.
+// HC-SR04 VCC = UNO 5V, GND = UNO GND, TRIG = A3, ECHO = A2.
 // WROOM GPIO17 (TX2) or S3 GPIO18 -> UNO A1 (RX), common GND. Leave UNO A0 open.
 // Optional status return: D1/TX -> 2.2k -> junction -> ESP32 GPIO16. Junction -> 3.3k -> GND.
 // Never connect D1 or A0 directly to the ESP32. D1 carries the USB monitor data too.
@@ -16,7 +16,7 @@
 // Keep the ESP TX wire detached during upload if the previous UNO sketch drives A1.
 // A0 is the unused SoftwareSerial TX. USB Serial D1 is still the feedback output.
 SoftwareSerial carLink(A1, A0);   // RX from ESP32, unused TX. 9600 baud.
-const byte TRIG_PIN = A2, ECHO_PIN = A3;
+const byte TRIG_PIN = A3, ECHO_PIN = A2;
 const byte DRIVE_PWM = 250;       // duty setting, 0..255
 const byte STOP_CM = 25, CLEAR_CM = 30;
 static_assert(CLEAR_CM > STOP_CM, "Clear distance must be greater than stop distance");

@@ -470,7 +470,7 @@ public final class MainActivity extends Activity {
         add(wiring,bootPins,-1,-2,0,7);
         bootPins.setText("GPIO"+Board.TX+" → UNO A1  ·  Common GND\n"+
           "UNO D1 → 2.2 kΩ → GPIO16 → 3.3 kΩ → GND\n"+
-          "HC-SR04  ·  TRIG A2  /  ECHO A3 on UNO\n"+
+          "HC-SR04  ·  TRIG A3  /  ECHO A2 on UNO\n"+
           "MPU6050  ·  SDA "+Board.SDA+"  /  SCL "+Board.SCL+"\n"+
           "Stop "+Board.STOP+"  /  Buzzer "+Board.BUZZER+"  /  Encoder "+Board.ENCODER);
         
@@ -665,7 +665,7 @@ public final class MainActivity extends Activity {
         else if(lost) help.setText("Stop and check D1/TX, the voltage divider to GPIO16 and shared ground.");
         else if(!uno) help.setText("Waiting for the latest sensor packet from the ESP32.");
         else if(!w.uart) help.setText("No UART commands. Check "+txPin+" to A1 and common ground.");
-        else if(w.range==0) help.setText("Motion locked. Check 5V, GND, TRIG on A2 and ECHO on A3.");
+        else if(w.range==0) help.setText("Motion locked. Check 5V, GND, TRIG on A3 and ECHO on A2.");
         else if(w.range<3) help.setText("Release the control. Wait for two readings of 30 cm or more before pressing again.");
         else if(w.release) help.setText("Release the direction and tap STOP before driving again.");
         else if((w.left>0 && w.left!=250)||(w.right>0 && w.right!=250)) help.setText("Unexpected PWM. Check the UNO sketch version.");

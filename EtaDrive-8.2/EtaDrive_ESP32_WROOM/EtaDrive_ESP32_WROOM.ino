@@ -1,6 +1,6 @@
 // EtaDrive BLE link · ESP32 Dev Module • ESP32-WROOM-32 · esp32 by Espressif Systems 3.3.7
 // Phone -> BLE -> ESP32 GPIO17 (TX2) -> UNO A1. Common ground. Leave UNO A0 open.
-// Use EtaDrive_UNO_A1 on the 5 V UNO. Ultrasonic TRIG A2, ECHO A3 on UNO only.
+// Use EtaDrive_UNO_A1 on the 5 V UNO. Ultrasonic TRIG A3, ECHO A2 on UNO only.
 #include <Arduino.h>
 #if defined(ARDUINO) && !defined(CONFIG_IDF_TARGET_ESP32)
 #error "Select ESP32 Dev Module for a classic ESP32-WROOM-32."

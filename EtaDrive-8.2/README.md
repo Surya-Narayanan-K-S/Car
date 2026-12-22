@@ -1,5 +1,7 @@
 # EtaDrive 8.2 Offline  |  Two Android controllers
 
+**Updated UNO wiring on main:** ECHO → A2, TRIG → A3. Disconnect the sensor signal leads before flashing. Power down before reconnecting. The 8.2.1 release and prebuilt APK pin hints still describe the previous wiring. Use [this UNO sketch](EtaDrive_UNO_A1/EtaDrive_UNO_A1.ino) for the new wiring. ESP firmware and BLE protocol are unchanged.
+
 **[Download the single ESP sketch](EtaDrive_Universal/EtaDrive_Universal.ino)** for both vehicles. Save it in its own EtaDrive_Universal folder. ESP-NOW is included, so no separate PairLink.h is needed. Select the board below before each upload. Alternatively, use just the [S3 sketch](EtaDrive_S3_Link/EtaDrive_S3_Link.ino) or [classic ESP32 sketch](EtaDrive_ESP32_WROOM/EtaDrive_ESP32_WROOM.ino). Each is self-contained. Keep each sketch in its own folder. The UNO still uses EtaDrive_UNO_A1.
 
 Install the matching Offline APK on each Android 12+ phone. Close any other controller before connecting. No login, internet permission or cloud uploads.
@@ -38,7 +40,7 @@ Use the existing 8.1 V2V firmware or the included sketches. The remote row shows
 | Normally open stop button to GND | GPIO7 | GPIO19 |
 | 3.3 V-compatible active buzzer driver signal | GPIO6 | GPIO18 |
 
-For the UNO HC-SR04 use **5V to VCC, GND to GND, A2 to TRIG, A3 to ECHO**. Leave A0 open on this UNO sketch. Use a suitable driver for a bare buzzer. On classic ESP32 boards GPIO5 is a boot strap. If startup fails, power off and check with the encoder disconnected.
+For the UNO HC-SR04 use **5V to VCC, GND to GND, A3 to TRIG, A2 to ECHO**. Leave A0 open on this UNO sketch. Use a suitable driver for a bare buzzer. On classic ESP32 boards GPIO5 is a boot strap. If startup fails, power off and check with the encoder disconnected.
 
 **To see front distance and left/right motor duty**, connect UNO D1/TX to one end of a 2.2 kΩ resistor. Connect its other end to GPIO16 on the ESP. Connect a 3.3 kΩ resistor from the same GPIO16 junction to common GND. This drops a 5 V signal to about 3 V. Never connect D1 directly to GPIO16. A1 only receives movement commands. Without D1 feedback the UNO still checks for obstacles locally, and unavailable values show dashes or UNKNOWN.
 
@@ -46,7 +48,7 @@ For the UNO HC-SR04 use **5V to VCC, GND to GND, A2 to TRIG, A3 to ECHO**. Leave
 
 - Supply the controller boards via USB. Keep the motor battery disconnected. Avoid feeding a development board from a raw 18650 cell.
 - Open the app, turn on Bluetooth, tap **Connect**, and allow Nearby devices. Wi-Fi and cloud sign-in are optional. Keep the other app closed during this check.
-- Aim the ultrasonic sensor at a broad flat book 40–50 cm away. The UNO monitor should report UART ACTIVE and a clear range. If ECHO is already high before a trigger, check the A2/A3 connections, 5 V supply, ground and sensor. No echo, an invalid range or a stale reading locks every direction.
+- Aim the ultrasonic sensor at a broad flat book 40–50 cm away. The UNO monitor should report UART ACTIVE and a clear range. If ECHO is already high before a trigger, check the A3/A2 connections, 5 V supply, ground and sensor. No echo, an invalid range or a stale reading locks every direction.
 - Hold Forward, then release. Expect RX=F, OUT=F and both PWM values 250, followed by S and zero. Drag the wheel left to switch off the left pair, right to switch off the right pair. Hold one control at a time. Release stops drive power.
 - With motor power still disconnected, move the book to 15–20 cm. The UNO should stop drive output at 25 cm or less. Remove the book and release the control. Two clear readings of at least 30 cm and a fresh press are required. Verify the physical stop button, STOP and BLE disconnect too. Release a pressed switch before clearing the latch.
 - First powered check with wheels raised, hair and hands away. Use a separate motor supply matched to the shield and motors and follow the shield maker's power jumper instructions. The vehicle can coast after a stop. The front ultrasonic sensor cannot watch the rear or sides. Use only on a small supervised model.

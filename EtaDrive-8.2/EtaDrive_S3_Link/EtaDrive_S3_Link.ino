@@ -1,6 +1,6 @@
 // EtaDrive BLE link · ESP32-S3 Dev Module · esp32 by Espressif Systems 3.3.7
 // Phone -> BLE -> S3 GPIO18 TX -> UNO A1. Common ground. Leave UNO A0 open.
-// Use EtaDrive_UNO_A1 on the 5 V UNO. Ultrasonic TRIG A2, ECHO A3 on UNO only.
+// Use EtaDrive_UNO_A1 on the 5 V UNO. Ultrasonic TRIG A3, ECHO A2 on UNO only.
 #include <Arduino.h>
 #if defined(ARDUINO) && !defined(CONFIG_IDF_TARGET_ESP32S3)
 #error "Choose ESP32S3 Dev Module. This sketch is for the S3 pin map only."
