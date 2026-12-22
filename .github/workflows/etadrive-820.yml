@@ -1,0 +1,30 @@
+name: Publish EtaDrive Offline 8.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/etadrive-820.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify, publish and check APKs
+        working-directory: EtaDrive-8.2/APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > SHA256SUMS.txt <<'CHECKS'
+          de7bba7a1d01dc97a974c595e24eb7a19e47da7b2c41db470f768e468d131728  EtaDrive_ESP32_Offline.apk
+          a7afc5d59b361a8048bda814e11c601324ed4814a8b3244ce0ddab2ee5033cfa  EtaDrive_S3_Offline.apk
+          CHECKS
+          sha256sum -c SHA256SUMS.txt
+          gh release create v8.2.0 EtaDrive_S3_Offline.apk EtaDrive_ESP32_Offline.apk --target "$GITHUB_SHA" --title "EtaDrive Offline 8.2" --notes "Android 12+. Choose S3 for ESP32-S3 or ESP32 for WROOM. No login or cloud uploads. The control page displays peer speed, front range, estimated distance to crossing and time to shared zone occupancy. Requires a calibrated track for prediction. Advisory prototype only. Physical testing pending. See EtaDrive-8.2/START_HERE.md."
+          gh release download v8.2.0 -p '*.apk' -D verified
+          cd verified
+          sha256sum -c ../SHA256SUMS.txt
